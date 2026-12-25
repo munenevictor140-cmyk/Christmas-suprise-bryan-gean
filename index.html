@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Surprise 🎄</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #332710 0%, #151008 40%, #050505 100%);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 35px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.top-label {
+  color: #d6b45f;
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+h1 {
+  color: #f0d28a;
+  text-shadow: 0 0 18px #c79b42;
+  letter-spacing: 3px;
+}
+
+h2 {
+  color: #e8c477;
+}
+
+.message {
+  color: #e5d8b8;
+  line-height: 1.8;
+  max-width: 340px;
+}
+
+.gift {
+  font-size: 110px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  margin: 20px;
+  animation: giftGlow 2s infinite alternate;
+}
+
+@keyframes giftGlow {
+  from {
+    filter: drop-shadow(0 0 5px #b68b35);
+    transform: scale(1);
+  }
+  to {
+    filter: drop-shadow(0 0 30px #ffd875);
+    transform: scale(1.08);
+  }
+}
+
+.gold-button {
+  background: linear-gradient(135deg, #ffe6a0, #bd8a2d, #f5d889);
+  border: 1px solid #ffe8aa;
+  border-radius: 35px;
+  padding: 15px 28px;
+  margin: 10px;
+  color: #171005;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 18px #98702b55;
+}
+
+.gold-button:active {
+  transform: scale(.96);
+}
+
+#surprise {
+  display: none;
+  width: 100%;
+  max-width: 430px;
+  margin-top: 30px;
+  padding: 25px 18px;
+  border: 1px solid #c69a45;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #211a0c, #090909);
+  box-shadow: 0 0 30px #b88b3544;
+  animation: reveal 1s ease;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.prank-title {
+  color: #ffe09a;
+  font-size: 28px;
+  text-shadow: 0 0 15px #d39b35;
+}
+
+.revenge {
+  color: #e8bd62;
+  letter-spacing: 2px;
+}
+
+.music-controls {
+  margin-top: 25px;
+}
+
+footer {
+  margin-top: 40px;
+  color: #b89b5a;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  z-index: 1;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <p class="top-label">✨ THE MAGIC OF CHRISTMAS ✨</p>
+
+  <h1>🎄 MERRY CHRISTMAS 🎄</h1>
+
+  <h2>A SPECIAL CHRISTMAS PRESENT</h2>
+
+  <p class="message">
+    Christmas is a time for joy, laughter and surprises.
+    <br>
+    Something special is waiting for you...
+  </p>
+
+  <p class="message">Sit back and enjoy.</p>
+
+  <button class="gift" onclick="openGift()" aria-label="Open present">
+    🎁
+  </button>
+
+  <p class="revenge">YOUR PRESENT IS WAITING</p>
+
+  <button class="gold-button" onclick="openGift()">
+    OPEN YOUR PRESENT ✨
+  </button>
+
+  <div id="surprise">
+
+    <p class="top-label">SURPRISE! SURPRISE!</p>
+
+    <h1 class="prank-title">
+      😂 YOU GOT PRANKED! 😂
+    </h1>
+
+    <h2>KARMA HAS ARRIVED!</h2>
+
+    <p class="message">
+      You thought this was just a Christmas present?
+      <br><br>
+      Well... here's your Christmas plot twist!
+      <br><br>
+      What goes around comes around!
+    </p>
+
+    <h2 class="revenge">REVENGE COMPLETE!</h2>
+
+    <p class="message">
+      Don't be angry. It's all Christmas fun!
+      <br><br>
+      🎄 MERRY CHRISTMAS! 🎄
+    </p>
+
+  </div>
+
+  <div class="music-controls">
+
+    <button class="gold-button" onclick="playMusic()">
+      ▶ PLAY MUSIC
+    </button>
+
+    <button class="gold-button" onclick="pauseMusic()">
+      Ⅱ PAUSE MUSIC
+    </button>
+
+  </div>
+
+  <footer>
+    MADE WITH CHRISTMAS MAGIC ✨
+  </footer>
+
+</div>
+
+<audio id="prankAudio" src="prank-sound.mp3" preload="auto"></audio>
+
+<script>
+const audio = document.getElementById("prankAudio");
+
+function openGift() {
+  document.getElementById("surprise").style.display = "block";
+
+  document.getElementById("surprise").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  playMusic();
+}
+
+function playMusic() {
+  audio.play().catch(() => {
+    alert("Tap PLAY MUSIC to start the music.");
+  });
+}
+
+function pauseMusic() {
+  audio.pause();
+}
+
+// Falling Christmas snow
+function makeSnow() {
+  const snow = document.createElement("div");
+
+  snow.className = "snow";
+  snow.textContent = "❄";
+
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (10 + Math.random() * 18) + "px";
+  snow.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+  document.body.appendChild(snow);
+
+  setTimeout(() => {
+    snow.remove();
+  }, 9000);
+}
+
+setInterval(makeSnow, 250);
+</script>
+
+</body>
+</html>
